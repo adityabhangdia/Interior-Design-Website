@@ -1,0 +1,88 @@
+/* ── Google Fonts — must precede @import "tailwindcss" ── */
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap");
+
+@import "tailwindcss";
+
+/* ============================================================
+   Aura Living — Global CSS
+   Custom design tokens, fonts, and utility overrides.
+   ============================================================ */
+
+/* ── Custom Tailwind Theme Extensions via CSS Variables ── */
+@theme {
+  /* Fonts */
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  /* Color palette — Luxury neutrals + gold accent */
+  --color-stone-950: #0f0e0d;
+  --color-stone-900: #18170f;
+  --color-stone-800: #2a2825;
+  --color-stone-700: #3d3b37;
+  --color-stone-600: #56534e;
+  --color-stone-500: #74716b;
+  --color-stone-400: #9c9892;
+  --color-stone-300: #c4c0ba;
+  --color-stone-200: #e0ddd8;
+
+  --color-cream-100: #f7f3ee;
+
+  --color-gold-400: #c9a84c;
+  /* Muted antique gold */
+  --color-gold-300: #d9bd72;
+  --color-gold-500: #a8863a;
+}
+
+/* ── Base Styles ── */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: theme(colors.stone.950);
+  color: theme(colors.cream.100);
+  font-family: theme(fontFamily.sans);
+}
+
+/* Apply Cormorant to all elements with font-serif */
+.font-serif {
+  font-family: theme(fontFamily.serif);
+}
+
+/* ── Custom scrollbar ── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f0e0d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c9a84c;
+  border-radius: 2px;
+}
+
+/* ── Smooth focus ring ── */
+*:focus-visible {
+  outline: 1px solid #c9a84c;
+  outline-offset: 2px;
+}
+
+/* ── Fade-in utility (used in estimator result) ── */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.4s ease-out forwards;
+}
